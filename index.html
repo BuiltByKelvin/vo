@@ -1,0 +1,3264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Vibe's O'clock | Complete Restaurant Website</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50%' y='50%' font-size='70' text-anchor='middle' dy='.35em' fill='%23D4A017'>🍽️</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #0b0b0b;
+        color: #fff;
+        overflow-x: hidden;
+      }
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        transition: 0.3s;
+        background: transparent;
+      }
+      header.scrolled {
+        background: #0b0b0b;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 5%;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        flex-shrink: 0;
+      }
+      .logo-main {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #d4a017;
+      }
+      .logo-sub {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        color: #f5e2b0;
+        margin-top: 2px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 35px;
+        list-style: none;
+        margin: 0 auto;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #fff;
+        transition: 0.3s;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #d4a017;
+      }
+      .right-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+      }
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+        font-size: 24px;
+        color: #d4a017;
+        display: flex;
+        align-items: center;
+      }
+      .hamburger {
+        font-size: 28px;
+        cursor: pointer;
+        color: #d4a017;
+        display: none;
+      }
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -12px;
+        background: #d4a017;
+        color: #000;
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn {
+        background: #d4a017;
+        color: #000;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: 0.3s;
+        display: inline-block;
+        text-align: center;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        background: #c29214;
+      }
+      .desktop-btn {
+        margin-left: 5px;
+      }
+      @media (max-width: 900px) {
+        .hamburger {
+          display: block;
+        }
+        .nav-links {
+          position: fixed;
+          top: 0;
+          right: -280px;
+          width: 280px;
+          height: 100vh;
+          background: #0b0b0b;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 35px;
+          transition: 0.3s ease-in-out;
+          box-shadow: -5px 0 20px rgba(0, 0, 0, 0.8);
+          z-index: 1050;
+          padding: 40px 20px;
+          margin: 0;
+        }
+        .nav-links.active {
+          right: 0;
+        }
+        .navbar .desktop-btn {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-block !important;
+          background: #d4a017;
+          padding: 12px 28px;
+          border-radius: 40px;
+          font-weight: 600;
+          color: #000;
+          text-decoration: none;
+          width: 80%;
+          text-align: center;
+          margin-top: 10px;
+        }
+      }
+      .mobile-menu-btn {
+        display: none;
+      }
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+      }
+      .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .hero-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+      }
+      .hero-slide.active {
+        opacity: 1;
+      }
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+      }
+      .hero-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        text-align: center;
+        width: 90%;
+        max-width: 800px;
+      }
+      .hero-content h1 {
+        font-size: clamp(2rem, 8vw, 5rem);
+        margin-bottom: 20px;
+        color: #fff;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      }
+      .hero-content p {
+        font-size: clamp(0.9rem, 4vw, 1.2rem);
+        margin-bottom: 30px;
+        color: #f0f0f0;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      section {
+        padding: 80px 5%;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-title span {
+        color: #d4a017;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 14px;
+      }
+      .section-title h2 {
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        margin: 15px 0;
+      }
+      .carousel-container {
+        position: relative;
+        overflow: hidden;
+        padding: 20px 0;
+      }
+      .slider-track {
+        display: flex;
+        gap: 30px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        padding-bottom: 15px;
+        cursor: grab;
+        scroll-snap-type: x mandatory;
+      }
+      .card {
+        flex: 0 0 300px;
+        aspect-ratio: 3/4;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        transition: 0.4s;
+        scroll-snap-align: start;
+        background: #1a1a1a;
+      }
+      .card .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+      .card:hover .card-img {
+        transform: scale(1.05);
+      }
+      .card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.85),
+          rgba(0, 0, 0, 0.3)
+        );
+        padding: 15px;
+        z-index: 2;
+        border-radius: 0 0 20px 20px;
+      }
+      .card-content h3 {
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: #d4a017;
+      }
+      .card-content p {
+        font-size: 12px;
+        color: #f5f5f5;
+        margin-bottom: 12px;
+        line-height: 1.4;
+      }
+      .card-actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .price-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .price {
+        color: #d4a017;
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .availability-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .action-icons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .fav-icon {
+        font-size: 18px;
+        cursor: pointer;
+        color: #fff;
+      }
+      .fav-icon.active {
+        color: #ff4444 !important;
+      }
+      .add-cart-btn {
+        background: #d4a017;
+        color: #000;
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 11px;
+        cursor: pointer;
+        border: none;
+        white-space: nowrap;
+      }
+      @media (min-width: 769px) {
+        .card-actions-row {
+          flex-wrap: nowrap;
+        }
+      }
+      @media (max-width: 768px) {
+        .card-actions-row {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 8px;
+        }
+        .card {
+          flex: auto;
+          width: 100%;
+          aspect-ratio: 3/4;
+        }
+        .slider-track {
+          flex-direction: column;
+          gap: 25px;
+          overflow-x: visible;
+          cursor: default;
+        }
+        .slider-arrow {
+          display: none;
+        }
+      }
+      .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        color: #d4a017;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        font-size: 20px;
+      }
+      .left-arrow {
+        left: 0;
+      }
+      .right-arrow {
+        right: 0;
+      }
+      .about,
+      .gallery-section,
+      .experiences,
+      .contact-faq-section,
+      .comment-section {
+        background: #0b0b0b;
+      }
+      .about {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 50px;
+      }
+      .about-image {
+        flex: 1;
+        min-width: 280px;
+      }
+      .about-image img {
+        width: 100%;
+        border-radius: 20px;
+      }
+      .about-content {
+        flex: 1;
+        min-width: 280px;
+      }
+      .testimonials {
+        background: #111;
+      }
+      .testimonial-scroll {
+        max-height: 500px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-right: 10px;
+      }
+      .testimonial-card {
+        background: #1a1a1a;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+      }
+      .cart-panel {
+        position: fixed;
+        top: 0;
+        right: -500px;
+        width: 100%;
+        max-width: 450px;
+        height: 100%;
+        background: #0b0b0b;
+        z-index: 2001;
+        transition: 0.3s;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      .cart-summary {
+        background: #1a1a1a;
+        border-radius: 16px;
+        padding: 15px;
+        margin-top: 15px;
+      }
+      .delivery-time {
+        color: #d4a017;
+        margin-top: 10px;
+        text-align: center;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+      }
+      .gallery-item {
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+      }
+      .gallery-item img,
+      .gallery-item iframe {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border: none;
+      }
+      .exp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+      .exp-card {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        height: 280px;
+      }
+      .exp-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+      .exp-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, #000, transparent);
+        padding: 20px;
+        text-align: center;
+      }
+      .exp-overlay h3 {
+        color: #d4a017;
+      }
+      .contact-faq-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+      .contact-left,
+      .faq-right {
+        flex: 1;
+        min-width: 260px;
+      }
+      .contact-detail-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #1a1a1a;
+        padding: 12px 18px;
+        border-radius: 50px;
+        margin-bottom: 15px;
+      }
+      .faq-item {
+        background: #1a1a1a;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        overflow: hidden;
+      }
+      .faq-question {
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .faq-answer {
+        max-height: 0;
+        padding: 0 20px;
+        overflow: hidden;
+        transition: 0.3s;
+        color: #bbb;
+      }
+      .faq-item.active .faq-answer {
+        max-height: 150px;
+        padding: 10px 20px 15px;
+      }
+      .comment-form input,
+      .comment-form textarea {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        border: none;
+      }
+
+      /* Enhanced Footer */
+      footer {
+        background: #0a0a0a;
+        border-top: 1px solid rgba(212, 160, 23, 0.2);
+        padding: 60px 5% 30px;
+        color: #aaa;
+        font-size: 14px;
+      }
+      .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .footer-column {
+        flex: 1;
+        min-width: 200px;
+      }
+      .footer-column h4 {
+        color: #d4a017;
+        font-size: 18px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+      .footer-column p,
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        line-height: 1.8;
+        transition: 0.3s;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .footer-column a:hover {
+        color: #d4a017;
+        transform: translateX(3px);
+      }
+      .footer-social {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .footer-social a {
+        background: rgba(212, 160, 23, 0.1);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        margin: 0;
+      }
+      .footer-social a:hover {
+        background: #d4a017;
+        color: #000;
+        transform: translateY(-3px);
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 40px;
+        margin-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 12px;
+        color: #777;
+      }
+      .footer-bottom a {
+        color: #d4a017;
+        text-decoration: none;
+      }
+      .footer-bottom a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 768px) {
+        footer {
+          padding: 40px 5% 20px;
+        }
+        .footer-container {
+          flex-direction: column;
+          gap: 30px;
+        }
+        .footer-column {
+          text-align: center;
+        }
+        .footer-social {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="header">
+      <nav class="navbar">
+        <div class="logo">
+          <div class="logo-main">VIBES O'CLOCK</div>
+          <div class="logo-sub">RESTAURANT</div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#all-sections">Full Menu</a></li>
+          <li><a href="#drinks-section">Drinks</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact-faq">Contact</a></li>
+          <li>
+            <a
+              href="https://www.homeandawayfoods.com/"
+              class="mobile-menu-btn"
+              target="_blank"
+              >Book a Table</a
+            >
+          </li>
+        </ul>
+        <div class="right-group">
+          <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i
+            ><span class="cart-count" id="cartCount">0</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+          </div>
+          <a
+            href="https://www.homeandawayfoods.com/"
+            class="btn desktop-btn"
+            target="_blank"
+            >Book a Table</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <!-- Cart Panel -->
+    <div
+      class="cart-overlay"
+      id="cartOverlay"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 2000;
+        visibility: hidden;
+        opacity: 0;
+      "
+    ></div>
+    <div class="cart-panel" id="cartPanel">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          border-bottom: 2px solid #d4a017;
+          padding-bottom: 15px;
+        "
+      >
+        <h3 style="color: #d4a017">
+          <i class="fas fa-shopping-bag"></i> Your Cart
+        </h3>
+        <div id="closeCart" style="font-size: 28px; cursor: pointer">
+          &times;
+        </div>
+      </div>
+      <div
+        id="cartItemsList"
+        style="flex: 1; overflow-y: auto; margin: 15px 0"
+      ></div>
+      <div class="cart-summary">
+        <p><span>Subtotal:</span><span id="subtotal">₦0</span></p>
+        <p><span>Delivery fee:</span><span>₦1,000</span></p>
+        <p><span>Total:</span><span id="totalWithDelivery">₦0</span></p>
+        <div class="delivery-time">
+          <i class="far fa-clock"></i> Est. delivery: 45-60 min
+        </div>
+      </div>
+      <div style="margin-top: 15px">
+        <label>Order via:</label>
+        <div style="display: flex; gap: 15px; margin-top: 10px">
+          <button id="orderWhatsAppBtn" class="btn" style="background: #25d366">
+            WhatsApp</button
+          ><button id="orderAdminBtn" class="btn" style="background: #d4a017">
+            Admin
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active">
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format"
+            alt="Restaurant"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&auto=format"
+            alt="Dining"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=1600&auto=format"
+            alt="Bar"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&auto=format"
+            alt="Food"
+          />
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1600&auto=format"
+            alt="Ambiance"
+          />
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Experience Luxury Dining & Nightlife</h1>
+        <p>
+          Premium meals, signature cocktails, and unforgettable moments at
+          Vibe's O'clock.
+        </p>
+        <div class="hero-buttons">
+          <a href="#all-sections" class="btn">Explore Full Menu</a
+          ><a
+            href="https://www.homeandawayfoods.com/"
+            class="btn-outline"
+            style="
+              border: 2px solid #fff;
+              padding: 12px 24px;
+              border-radius: 30px;
+              color: #fff;
+              text-decoration: none;
+            "
+            >Book a Table</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ALL 21 STATIC MENU SECTIONS ========== -->
+    <div id="all-sections">
+      <!-- Section 1: Pasta & Noodles -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Pasta & Noodles</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1645112411344-1cf6a449f1e0?w=500&auto=format"
+                alt="Creamy Alfredo Pasta"
+              />
+              <div class="card-content">
+                <h3>Creamy Alfredo Pasta</h3>
+                <p>
+                  Fettuccine in rich parmesan cream sauce with grilled chicken
+                </p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦8500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Creamy Alfredo Pasta"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1588013273468-315fd88ea34c?w=500&auto=format"
+                alt="Spaghetti Bolognaise"
+              />
+              <div class="card-content">
+                <h3>Spaghetti Bolognaise</h3>
+                <p>Classic Italian meat sauce, slow-cooked beef, fresh basil</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦7500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Spaghetti Bolognaise"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500&auto=format"
+                alt="Chow Mein Noodles"
+              />
+              <div class="card-content">
+                <h3>Chow Mein Noodles</h3>
+                <p>Stir-fried egg noodles with veggies, soy and sesame</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦6800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #e74c3c; color: #fff"
+                      >Out of Stock</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Chow Mein Noodles"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 2: Salads -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Salads</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1550304943-4f24f54dd90a?w=500&auto=format"
+                alt="Caesar Salad"
+              />
+              <div class="card-content">
+                <h3>Caesar Salad</h3>
+                <p>Crisp romaine, parmesan, croutons, creamy dressing</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Caesar Salad"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format"
+                alt="Greek Salad"
+              />
+              <div class="card-content">
+                <h3>Greek Salad</h3>
+                <p>Cucumbers, tomatoes, olives, feta, oregano vinaigrette</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5200</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Greek Salad"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1564093497595-593b96d80180?w=500&auto=format"
+                alt="Fruit Salad"
+              />
+              <div class="card-content">
+                <h3>Fruit Salad</h3>
+                <p>Seasonal tropical fruits with honey-lime glaze</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦4800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Fruit Salad"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 3: Burgers -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Burgers</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format"
+                alt="Classic Cheeseburger"
+              />
+              <div class="card-content">
+                <h3>Classic Cheeseburger</h3>
+                <p>Beef patty, cheddar, lettuce, tomato, special sauce</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦7000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Classic Cheeseburger"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1615298963385-3da0da678c00?w=500&auto=format"
+                alt="Chicken Burger"
+              />
+              <div class="card-content">
+                <h3>Chicken Burger</h3>
+                <p>Grilled chicken breast, avocado, mayo, brioche bun</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦6500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Chicken Burger"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?w=500&auto=format"
+                alt="Veggie Burger"
+              />
+              <div class="card-content">
+                <h3>Veggie Burger</h3>
+                <p>House-made chickpea patty, roasted peppers, vegan aioli</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦6000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #e74c3c; color: #fff"
+                      >Out of Stock</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Veggie Burger"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 4: Main Course -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Main Course</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1608503611694-63d9a71ea3f4?w=500&auto=format"
+                alt="Grilled Lamb Chops"
+              />
+              <div class="card-content">
+                <h3>Grilled Lamb Chops</h3>
+                <p>Herb-marinated lamb, rosemary jus, roasted vegetables</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦18500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Grilled Lamb Chops"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500&auto=format"
+                alt="Beef Steak"
+              />
+              <div class="card-content">
+                <h3>Beef Steak</h3>
+                <p>300g angus ribeye, garlic butter, mashed potatoes</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦19500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Beef Steak"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500&auto=format"
+                alt="Chicken Cordon Bleu"
+              />
+              <div class="card-content">
+                <h3>Chicken Cordon Bleu</h3>
+                <p>Breaded chicken with ham and cheese, creamy sauce</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦12500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Chicken Cordon Bleu"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 5: Oriental Rice with Turkey -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Oriental Rice with Turkey</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1604908554007-95d9fdb1f2c4?w=500&auto=format"
+                alt="Oriental Rice & Turkey"
+              />
+              <div class="card-content">
+                <h3>Oriental Rice & Turkey</h3>
+                <p>Fragrant spiced rice, tender turkey, stir-fried veggies</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦9500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Oriental Rice & Turkey"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 6: Wraps -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Wraps</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500&auto=format"
+                alt="Chicken Wrap"
+              />
+              <div class="card-content">
+                <h3>Chicken Wrap</h3>
+                <p>Grilled chicken, hummus, lettuce, tomatoes in tortilla</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Chicken Wrap"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1608032673731-6c5b0b9ef0f6?w=500&auto=format"
+                alt="Veggie Wrap"
+              />
+              <div class="card-content">
+                <h3>Veggie Wrap</h3>
+                <p>Roasted vegetables, tzatziki, spinach wrap</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Veggie Wrap"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 7: Pastries -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Pastries</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&auto=format"
+                alt="Croissant"
+              />
+              <div class="card-content">
+                <h3>Croissant</h3>
+                <p>Buttery, flaky French croissant</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦2500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Croissant"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=500&auto=format"
+                alt="Danish Pastry"
+              />
+              <div class="card-content">
+                <h3>Danish Pastry</h3>
+                <p>Fruit-filled danish with cream cheese glaze</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦2800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #e74c3c; color: #fff"
+                      >Out of Stock</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Danish Pastry"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 8: Nachos -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Nachos</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1513456852971-30c0b8199ebe?w=500&auto=format"
+                alt="Cheese Nachos"
+              />
+              <div class="card-content">
+                <h3>Cheese Nachos</h3>
+                <p>Crispy tortilla chips, melted cheese, jalapeños</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦4500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Cheese Nachos"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1513456852971-30c0b8199ebe?w=500&auto=format"
+                alt="Loaded Nachos"
+              />
+              <div class="card-content">
+                <h3>Loaded Nachos</h3>
+                <p>Beef, beans, sour cream, guacamole, pico de gallo</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Loaded Nachos"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 9: Swallow -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Swallow</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1630409291009-8b92bdcd9229?w=500&auto=format"
+                alt="Eba & Egusi"
+              />
+              <div class="card-content">
+                <h3>Eba & Egusi</h3>
+                <p>Cassava flour swallow with rich melon seed soup</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦7500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Eba & Egusi"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1630409291009-8b92bdcd9229?w=500&auto=format"
+                alt="Amala & Ewedu"
+              />
+              <div class="card-content">
+                <h3>Amala & Ewedu</h3>
+                <p>Yam flour swallow with jute leaf soup and stew</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦7000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Amala & Ewedu"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 10: Soups -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Soups</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1630409291009-8b92bdcd9229?w=500&auto=format"
+                alt="Ogbono Soup"
+              />
+              <div class="card-content">
+                <h3>Ogbono Soup</h3>
+                <p>Draw soup with ogbono seeds, assorted meat</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦6800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Ogbono Soup"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1630409291009-8b92bdcd9229?w=500&auto=format"
+                alt="Vegetable Soup"
+              />
+              <div class="card-content">
+                <h3>Vegetable Soup</h3>
+                <p>Ugu leaves, waterleaf, spinach with assorted fish</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦6000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #e74c3c; color: #fff"
+                      >Out of Stock</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Vegetable Soup"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 11: Sides -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Sides</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Fried Plantain"
+              />
+              <div class="card-content">
+                <h3>Fried Plantain</h3>
+                <p>Ripe plantain slices, caramelized and crispy</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦2500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Fried Plantain"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Goat Meat"
+              />
+              <div class="card-content">
+                <h3>Goat Meat</h3>
+                <p>Tender spiced goat meat, grilled or stewed</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦4500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Goat Meat"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Boiled Yam & Egg"
+              />
+              <div class="card-content">
+                <h3>Boiled Yam & Egg</h3>
+                <p>Nigerian boiled yam with fried egg</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦3000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Boiled Yam & Egg"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 12: Sauced Proteins -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Sauced Proteins</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=500&auto=format"
+                alt="Peppered Chicken"
+              />
+              <div class="card-content">
+                <h3>Peppered Chicken</h3>
+                <p>Chicken in spicy bell pepper sauce, herbs</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦8500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Peppered Chicken"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=500&auto=format"
+                alt="Asun (Spicy Goat)"
+              />
+              <div class="card-content">
+                <h3>Asun (Spicy Goat)</h3>
+                <p>Smoked goat meat, habanero, onions, yaji spice</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦9500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Asun (Spicy Goat)"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 13: Pepper Soup -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Pepper Soup</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Catfish Pepper Soup"
+              />
+              <div class="card-content">
+                <h3>Catfish Pepper Soup</h3>
+                <p>Nigerian catfish in aromatic spicy broth</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦7000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Catfish Pepper Soup"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Mixed Meat Pepper Soup"
+              />
+              <div class="card-content">
+                <h3>Mixed Meat Pepper Soup</h3>
+                <p>Beef, tripe, goat meat in hot pepper soup</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦8000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Mixed Meat Pepper Soup"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 14: Alta Vibes O'Clock Platter -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Alta Vibes O'Clock Platter</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format"
+                alt="VIP Platter"
+              />
+              <div class="card-content">
+                <h3>VIP Platter</h3>
+                <p>Grilled fish, suya skewers, chips, coleslaw, sauces</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦25000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="VIP Platter"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 15: Special Rice Dishes -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Special Rice Dishes</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1604908554007-95d9fdb1f2c4?w=500&auto=format"
+                alt="Jollof Rice"
+              />
+              <div class="card-content">
+                <h3>Jollof Rice</h3>
+                <p>Smoky Nigerian jollof rice with tomato stew</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦4500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Jollof Rice"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&auto=format"
+                alt="Pineapple Rice"
+              />
+              <div class="card-content">
+                <h3>Pineapple Rice</h3>
+                <p>Sweet and savory pineapple rice with veggies</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Pineapple Rice"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&auto=format"
+                alt="Fried Rice"
+              />
+              <div class="card-content">
+                <h3>Fried Rice</h3>
+                <p>Stir-fried rice with mixed veggies and egg</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Fried Rice"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Ewagoyin & Plantain"
+              />
+              <div class="card-content">
+                <h3>Ewagoyin & Plantain</h3>
+                <p>Fried plantain with spicy ewagoyin sauce</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦6000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #e74c3c; color: #fff"
+                      >Out of Stock</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Ewagoyin & Plantain"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&auto=format"
+                alt="Pineapple Seafood Rice"
+              />
+              <div class="card-content">
+                <h3>Pineapple Seafood Rice</h3>
+                <p>Rice with pineapple, shrimp, calamari, mussels</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦8500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Pineapple Seafood Rice"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 16: Local Breakfast -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Local Breakfast</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Akara & Pap"
+              />
+              <div class="card-content">
+                <h3>Akara & Pap</h3>
+                <p>Bean cakes with millet pap, sugar optional</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦3500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Akara & Pap"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format"
+                alt="Moi Moi & Plantain"
+              />
+              <div class="card-content">
+                <h3>Moi Moi & Plantain</h3>
+                <p>Steamed bean pudding with fried plantain</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦4000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Moi Moi & Plantain"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 17: Dessert -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Dessert</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&auto=format"
+                alt="Chocolate Lava Cake"
+              />
+              <div class="card-content">
+                <h3>Chocolate Lava Cake</h3>
+                <p>Warm molten chocolate cake, vanilla ice cream</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦4500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Chocolate Lava Cake"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format"
+                alt="Cheesecake"
+              />
+              <div class="card-content">
+                <h3>Cheesecake</h3>
+                <p>New York style cheesecake with berry compote</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦5000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Cheesecake"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 18: Smoothie -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Smoothie</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1622484214931-1dfcd81ce8a2?w=500&auto=format"
+                alt="Mango Smoothie"
+              />
+              <div class="card-content">
+                <h3>Mango Smoothie</h3>
+                <p>Fresh mango, yogurt, honey, blended smooth</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦3500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Mango Smoothie"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1622484214931-1dfcd81ce8a2?w=500&auto=format"
+                alt="Berry Blast"
+              />
+              <div class="card-content">
+                <h3>Berry Blast</h3>
+                <p>Mixed berries, banana, almond milk</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦3800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Berry Blast"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 19: Special Platter -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Special Platter</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format"
+                alt="Birthday Platter"
+              />
+              <div class="card-content">
+                <h3>Birthday Platter</h3>
+                <p>Cake slice, party jollof, chicken, small chops</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦15000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Birthday Platter"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format"
+                alt="Couples Platter"
+              />
+              <div class="card-content">
+                <h3>Couples Platter</h3>
+                <p>Romantic setup: steak, wine, chocolate fondue</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦18000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Couples Platter"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format"
+                alt="VOC Naija Party Platter"
+              />
+              <div class="card-content">
+                <h3>VOC Naija Party Platter</h3>
+                <p>Large tray of jollof, suya, peppered gizzard, drinks</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦22000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="VOC Naija Party Platter"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 20: Soft Drinks -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Soft Drinks</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1622484214931-1dfcd81ce8a2?w=500&auto=format"
+                alt="Chi Exotic"
+              />
+              <div class="card-content">
+                <h3>Chi Exotic</h3>
+                <p>Tropical fruit drink</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦1200</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Chi Exotic"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1622484214931-1dfcd81ce8a2?w=500&auto=format"
+                alt="Holladia Yoghurt"
+              />
+              <div class="card-content">
+                <h3>Holladia Yoghurt</h3>
+                <p>Creamy drinkable yoghurt</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦1500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Holladia Yoghurt"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1622484214931-1dfcd81ce8a2?w=500&auto=format"
+                alt="Coca-Cola"
+              />
+              <div class="card-content">
+                <h3>Coca-Cola</h3>
+                <p>Chilled classic cola</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦800</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Coca-Cola"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1622484214931-1dfcd81ce8a2?w=500&auto=format"
+                alt="Water"
+              />
+              <div class="card-content">
+                <h3>Water</h3>
+                <p>Pure bottled water</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦500</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Water"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section 21: Wines -->
+      <section class="dishes">
+        <div class="section-title">
+          <span>Delights</span>
+          <h2>Wines</h2>
+        </div>
+        <div class="carousel-container">
+          <div class="slider-track">
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&auto=format"
+                alt="Merlot"
+              />
+              <div class="card-content">
+                <h3>Merlot</h3>
+                <p>Full-bodied red wine</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦18000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Merlot"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1568301661506-5950946c3d41?w=500&auto=format"
+                alt="Sauvignon Blanc"
+              />
+              <div class="card-content">
+                <h3>Sauvignon Blanc</h3>
+                <p>Crisp white wine</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦16000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #2ecc71; color: #000"
+                      >Available</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i
+                      class="fav-icon far fa-heart"
+                      data-name="Sauvignon Blanc"
+                    ></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&auto=format"
+                alt="Rosé"
+              />
+              <div class="card-content">
+                <h3>Rosé</h3>
+                <p>Light pink, fruity</p>
+                <div class="card-actions-row">
+                  <div class="price-badge">
+                    <span class="price">₦15000</span
+                    ><span
+                      class="availability-badge"
+                      style="background: #e74c3c; color: #fff"
+                      >Out of Stock</span
+                    >
+                  </div>
+                  <div class="action-icons">
+                    <i class="fav-icon far fa-heart" data-name="Rosé"></i
+                    ><button class="add-cart-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Milkshakes, Cocktails, Mocktails Section -->
+    <section class="dishes" id="drinks-section">
+      <div class="section-title">
+        <span>Thirst Quenchers</span>
+        <h2>Milkshakes · Cocktails · Mocktails</h2>
+      </div>
+      <div class="carousel-container">
+        <div class="slider-track" id="drinksTrack">
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&auto=format"
+              alt="Velvet Vanilla Shake"
+            />
+            <div class="card-content">
+              <h3>Velvet Vanilla Shake</h3>
+              <p>Creamy vanilla bean milkshake with whipped cream</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦4500</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i
+                    class="fav-icon far fa-heart"
+                    data-name="Velvet Vanilla Shake"
+                  ></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format"
+              alt="Choco Fudge Shake"
+            />
+            <div class="card-content">
+              <h3>Choco Fudge Shake</h3>
+              <p>Rich chocolate shake with fudge drizzle</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦4800</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i
+                    class="fav-icon far fa-heart"
+                    data-name="Choco Fudge Shake"
+                  ></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&auto=format"
+              alt="Strawberry Bliss"
+            />
+            <div class="card-content">
+              <h3>Strawberry Bliss</h3>
+              <p>Fresh strawberry milkshake with real berries</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦4700</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i
+                    class="fav-icon far fa-heart"
+                    data-name="Strawberry Bliss"
+                  ></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1513558161293-cd9e3e6cd2b0?w=500&auto=format"
+              alt="Classic Mojito"
+            />
+            <div class="card-content">
+              <h3>Classic Mojito</h3>
+              <p>White rum, fresh mint, lime, soda water</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦6500</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i
+                    class="fav-icon far fa-heart"
+                    data-name="Classic Mojito"
+                  ></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format"
+              alt="Pina Colada"
+            />
+            <div class="card-content">
+              <h3>Pina Colada</h3>
+              <p>Coconut cream, pineapple juice, white rum</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦7000</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #e74c3c; color: #fff"
+                    >Out of Stock</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i class="fav-icon far fa-heart" data-name="Pina Colada"></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&auto=format"
+              alt="Sunset Spritz"
+            />
+            <div class="card-content">
+              <h3>Sunset Spritz</h3>
+              <p>Aperol, prosecco, soda, orange slice</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦6800</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i class="fav-icon far fa-heart" data-name="Sunset Spritz"></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1546171753-97d3f4f7b7b4?w=500&auto=format"
+              alt="Virgin Berry Cooler"
+            />
+            <div class="card-content">
+              <h3>Virgin Berry Cooler</h3>
+              <p>Mixed berries, mint, lemonade (no alcohol)</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦4200</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i
+                    class="fav-icon far fa-heart"
+                    data-name="Virgin Berry Cooler"
+                  ></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img
+              class="card-img"
+              src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=500&auto=format"
+              alt="Tropical Mocktail"
+            />
+            <div class="card-content">
+              <h3>Tropical Mocktail</h3>
+              <p>Mango, passionfruit, coconut water, lime</p>
+              <div class="card-actions-row">
+                <div class="price-badge">
+                  <span class="price">₦4500</span
+                  ><span
+                    class="availability-badge"
+                    style="background: #2ecc71; color: #000"
+                    >Available</span
+                  >
+                </div>
+                <div class="action-icons">
+                  <i
+                    class="fav-icon far fa-heart"
+                    data-name="Tropical Mocktail"
+                  ></i
+                  ><button class="add-cart-btn">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-image">
+        <img
+          id="aboutImage"
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&auto=format"
+          alt="Restaurant"
+        />
+      </div>
+      <div class="about-content">
+        <span>About Us</span>
+        <h2>Luxury Dining Redefined</h2>
+        <p>
+          Vibe's O'clock Restaurant combines delicious cuisine, premium
+          ambiance, and unforgettable nightlife experiences. From intimate
+          dinners to weekend vibes, every moment here is crafted to leave
+          lasting memories.
+        </p>
+        <a href="https://www.homeandawayfoods.com/" class="btn" target="_blank"
+          >Discover More</a
+        >
+      </div>
+    </section>
+
+    <!-- Gallery Section with YouTube Video -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-title">
+        <span>Moments</span>
+        <h2>Our Gallery</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format"
+            alt="Plated dish"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&auto=format"
+            alt="Interior"
+          />
+        </div>
+        <div class="gallery-item">
+          <iframe
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&mute=0"
+            title="YouTube video"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="experiences" id="experiences">
+      <div class="section-title">
+        <span>More Than a Meal</span>
+        <h2>Experiences We Offer</h2>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&auto=format"
+          />
+          <div class="exp-overlay"><h3>❤️ Couples Night</h3></div>
+        </div>
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&auto=format"
+          />
+          <div class="exp-overlay"><h3>🎨 Sip & Paint</h3></div>
+        </div>
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format"
+          />
+          <div class="exp-overlay"><h3>🍽️ Dinner Night</h3></div>
+        </div>
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&auto=format"
+          />
+          <div class="exp-overlay"><h3>🥂 Private Dinner</h3></div>
+        </div>
+        <div class="exp-card">
+          <img
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format"
+          />
+          <div class="exp-overlay"><h3>🎉 Buffets Party</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+      <div class="section-title">
+        <span>Guest Voices</span>
+        <h2>What Our Locals Say</h2>
+      </div>
+      <div class="testimonial-scroll" id="testimonialScroll"></div>
+    </section>
+
+    <!-- Comment Section -->
+    <section class="comment-section" id="comments">
+      <h2>Leave a Comment</h2>
+      <p>Share your experience – your review will appear above!</p>
+      <form class="comment-form" id="commentForm">
+        <input
+          type="text"
+          id="commentName"
+          placeholder="Your Name (e.g., Adaobi, Kunle, Efe)"
+          required
+        /><textarea
+          id="commentText"
+          placeholder="Write your review..."
+          rows="3"
+          required
+        ></textarea
+        ><button type="submit" class="btn">Post Comment</button>
+      </form>
+    </section>
+
+    <!-- Contact + FAQ -->
+    <section class="contact-faq-section" id="contact-faq">
+      <div class="contact-left">
+        <h2><i class="fas fa-address-card"></i> Get in Touch</h2>
+        <div class="contact-detail-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:info@vibesoclock.com">info@vibesoclock.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <i class="fas fa-phone-alt"></i>
+          <a href="tel:+2348137472859">+234 813 747 2859</a>
+        </div>
+        <div class="contact-detail-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>123 Vibe Avenue, Lagos, Nigeria</span>
+        </div>
+        <div class="contact-detail-item">
+          <i class="far fa-clock"></i> <span>Mon–Sun: 11AM – 10PM</span>
+        </div>
+      </div>
+      <div class="faq-right">
+        <h2><i class="fas fa-question-circle"></i> Frequently Asked</h2>
+        <div class="faq-item">
+          <div class="faq-question">
+            Do you offer vegetarian options? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            Yes, we have a variety of vegetarian and vegan dishes clearly marked
+            on our menu.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Can I make a reservation online? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            Absolutely! Click the "Book a Table" button on our site to reserve
+            your spot.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Do you cater for private events? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            Yes, we offer private dining and event catering. Contact us for a
+            custom quote.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-column">
+          <h4>VIBES O'CLOCK</h4>
+          <p>
+            Luxury dining & nightlife experience in the heart of Lagos. Premium
+            meals, signature cocktails, and unforgettable memories.
+          </p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#all-sections">Full Menu</a>
+          <a href="#drinks-section">Drinks</a>
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#experiences">Experiences</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#contact-faq">Contact</a>
+          <a href="https://www.homeandawayfoods.com/" target="_blank"
+            >Book a Table</a
+          >
+        </div>
+        <div class="footer-column">
+          <h4>Contact Info</h4>
+          <p>
+            <i
+              class="fas fa-map-marker-alt"
+              style="color: #d4a017; width: 25px"
+            ></i>
+            123 Vibe Avenue, Lagos, Nigeria
+          </p>
+          <p>
+            <i class="fas fa-phone-alt" style="color: #d4a017; width: 25px"></i>
+            <a href="tel:+2348137472859" style="display: inline"
+              >+234 813 747 2859</a
+            >
+          </p>
+          <p>
+            <i class="fas fa-envelope" style="color: #d4a017; width: 25px"></i>
+            <a href="mailto:info@vibesoclock.com" style="display: inline"
+              >info@vibesoclock.com</a
+            >
+          </p>
+          <p>
+            <i class="far fa-clock" style="color: #d4a017; width: 25px"></i>
+            Mon–Sun: 11:00 – 22:00
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2026 Vibe's O'clock Restaurant. All rights reserved. | Designed for
+          premium dining experience.
+        </p>
+        <p style="margin-top: 8px">
+          <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // ========== CART & FAVORITES ==========
+      let cart = JSON.parse(localStorage.getItem("vibeCart")) || [];
+      let favorites = JSON.parse(localStorage.getItem("vibeFavorites")) || [];
+
+      function saveCart() {
+        localStorage.setItem("vibeCart", JSON.stringify(cart));
+        updateCartUI();
+      }
+      function addToCart(item) {
+        let existing = cart.find((i) => i.name === item.name);
+        if (existing) existing.quantity++;
+        else cart.push({ ...item, quantity: 1 });
+        saveCart();
+      }
+
+      function updateCartUI() {
+        const container = document.getElementById("cartItemsList");
+        const countSpan = document.getElementById("cartCount");
+        let total = 0,
+          count = 0;
+        if (cart.length === 0) {
+          container.innerHTML =
+            '<div style="text-align:center;padding:20px;">Your cart is empty</div>';
+          countSpan.innerText = "0";
+          document.getElementById("subtotal").innerText = "₦0";
+          document.getElementById("totalWithDelivery").innerText = "₦1,000";
+          return;
+        }
+        let html = "";
+        cart.forEach((item, idx) => {
+          total += item.price * item.quantity;
+          count += item.quantity;
+          html += `<div style="background:#1A1A1A; padding:12px; border-radius:12px; margin-bottom:12px;">
+            <div><h4>${item.name}</h4><span>₦${item.price} x ${item.quantity}</span></div>
+            <div><button class="qty-down" data-idx="${idx}">-</button><span style="margin:0 8px;">${item.quantity}</span><button class="qty-up" data-idx="${idx}">+</button><button class="remove-item" data-idx="${idx}" style="margin-left:10px;">🗑️</button></div>
+        </div>`;
+        });
+        container.innerHTML = html;
+        countSpan.innerText = count;
+        document.getElementById("subtotal").innerText = `₦${total}`;
+        document.getElementById("totalWithDelivery").innerText =
+          `₦${total + 1000}`;
+
+        document.querySelectorAll(".qty-down").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            let i = btn.dataset.idx;
+            if (cart[i].quantity > 1) cart[i].quantity--;
+            else cart.splice(i, 1);
+            saveCart();
+          }),
+        );
+        document.querySelectorAll(".qty-up").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            let i = btn.dataset.idx;
+            cart[i].quantity++;
+            saveCart();
+          }),
+        );
+        document.querySelectorAll(".remove-item").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            let i = btn.dataset.idx;
+            cart.splice(i, 1);
+            saveCart();
+          }),
+        );
+      }
+
+      function updateFavoriteIcons() {
+        document.querySelectorAll(".fav-icon").forEach((icon) => {
+          const name = icon.getAttribute("data-name");
+          if (favorites.includes(name)) icon.classList.add("active");
+          else icon.classList.remove("active");
+        });
+      }
+
+      function attachEvents() {
+        document.querySelectorAll(".add-cart-btn").forEach((btn) => {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const card = this.closest(".card");
+            const name = card.querySelector("h3").innerText;
+            const priceText = card
+              .querySelector(".price")
+              .innerText.replace("₦", "");
+            const price = parseInt(priceText);
+            addToCart({ name, price });
+          });
+        });
+        document.querySelectorAll(".fav-icon").forEach((icon) => {
+          icon.addEventListener("click", function (e) {
+            e.preventDefault();
+            const name = this.getAttribute("data-name");
+            if (favorites.includes(name))
+              favorites = favorites.filter((n) => n !== name);
+            else favorites.push(name);
+            localStorage.setItem("vibeFavorites", JSON.stringify(favorites));
+            updateFavoriteIcons();
+            this.classList.toggle("active");
+          });
+        });
+      }
+
+      // Hero slider
+      let heroSlides = document.querySelectorAll(".hero-slide");
+      let heroIndex = 0;
+      setInterval(() => {
+        heroSlides[heroIndex].classList.remove("active");
+        heroIndex = (heroIndex + 1) % heroSlides.length;
+        heroSlides[heroIndex].classList.add("active");
+      }, 5000);
+
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("header")
+          .classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("navLinks");
+      const hamIcon = hamburger.querySelector("i");
+
+      function closeMenuAndScroll(targetId) {
+        navMenu.classList.remove("active");
+        hamIcon.classList.replace("fa-times", "fa-bars");
+        const element = document.querySelector(targetId);
+        if (element)
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        if (navMenu.classList.contains("active"))
+          hamIcon.classList.replace("fa-bars", "fa-times");
+        else hamIcon.classList.replace("fa-times", "fa-bars");
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            closeMenuAndScroll(href);
+          }
+        });
+      });
+      document
+        .querySelector(".mobile-menu-btn")
+        ?.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeMenuAndScroll("#contact-faq");
+          window.open("https://www.homeandawayfoods.com/", "_blank");
+        });
+
+      document.querySelectorAll(".faq-question").forEach((q) => {
+        q.addEventListener("click", () =>
+          q.parentElement.classList.toggle("active"),
+        );
+      });
+
+      let testimonials = JSON.parse(
+        localStorage.getItem("vibeTestimonials"),
+      ) || [
+        {
+          name: "Chidi O.",
+          comment: "Best jollof in Lagos! The vibe is unmatched.",
+        },
+        { name: "Amara E.", comment: "Loved the grilled fish and live DJ." },
+        { name: "Oluwaseun K.", comment: "Suya platter is legendary." },
+        { name: "Fatima B.", comment: "Mocktails refreshing, staff royal." },
+      ];
+
+      function renderTestimonials() {
+        const container = document.getElementById("testimonialScroll");
+        if (container)
+          container.innerHTML = testimonials
+            .map(
+              (t) =>
+                `<div class="testimonial-card"><div class="testimonial-text">“${t.comment}”</div><div class="testimonial-name">— ${t.name}</div></div>`,
+            )
+            .join("");
+      }
+      renderTestimonials();
+
+      document
+        .getElementById("commentForm")
+        ?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("commentName").value.trim();
+          const comment = document.getElementById("commentText").value.trim();
+          if (!name || !comment) {
+            alert("Please enter name and comment.");
+            return;
+          }
+          testimonials.unshift({ name, comment });
+          localStorage.setItem(
+            "vibeTestimonials",
+            JSON.stringify(testimonials),
+          );
+          renderTestimonials();
+          document.getElementById("commentForm").reset();
+          alert("Thank you! Your review has been added.");
+        });
+
+      const testScroll = document.getElementById("testimonialScroll");
+      let autoInterval;
+      function startAutoScroll() {
+        autoInterval = setInterval(() => {
+          if (testScroll) testScroll.scrollBy({ top: 1, behavior: "smooth" });
+        }, 50);
+      }
+      function stopAutoScroll() {
+        clearInterval(autoInterval);
+      }
+      if (testScroll) {
+        testScroll.addEventListener("mouseenter", stopAutoScroll);
+        testScroll.addEventListener("mouseleave", startAutoScroll);
+        startAutoScroll();
+      }
+
+      const aboutImgs = [
+        "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800",
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
+        "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800",
+      ];
+      let imgIdx = 0;
+      const abImg = document.getElementById("aboutImage");
+      if (abImg) {
+        setInterval(() => {
+          imgIdx = (imgIdx + 1) % aboutImgs.length;
+          abImg.style.opacity = "0";
+          setTimeout(() => {
+            abImg.src = aboutImgs[imgIdx];
+            abImg.style.opacity = "1";
+          }, 200);
+        }, 5000);
+      }
+
+      const cartIcon = document.getElementById("cartIcon");
+      const cartPanel = document.getElementById("cartPanel");
+      const cartOverlay = document.getElementById("cartOverlay");
+      function openCart() {
+        cartPanel.style.right = "0";
+        cartOverlay.style.visibility = "visible";
+        cartOverlay.style.opacity = "1";
+      }
+      function closeCart() {
+        cartPanel.style.right = "-500px";
+        cartOverlay.style.visibility = "hidden";
+        cartOverlay.style.opacity = "0";
+      }
+      cartIcon.addEventListener("click", openCart);
+      document.getElementById("closeCart").addEventListener("click", closeCart);
+      cartOverlay.addEventListener("click", closeCart);
+      document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+        cart = [];
+        saveCart();
+        closeCart();
+      });
+      document
+        .getElementById("orderWhatsAppBtn")
+        ?.addEventListener("click", () => {
+          if (cart.length === 0) {
+            alert("Cart is empty");
+            return;
+          }
+          let msg = "🍽️ Vibe's O'clock Order:\n";
+          cart.forEach(
+            (i) =>
+              (msg += `${i.name} x${i.quantity} = ₦${i.price * i.quantity}\n`),
+          );
+          msg += `Subtotal: ₦${cart.reduce((s, i) => s + i.price * i.quantity, 0)}\nDelivery: ₦1000\nTotal: ₦${cart.reduce((s, i) => s + i.price * i.quantity, 0) + 1000}\nEst delivery: 45min`;
+          window.open(
+            `https://wa.me/2348137472859?text=${encodeURIComponent(msg)}`,
+            "_blank",
+          );
+        });
+      document
+        .getElementById("orderAdminBtn")
+        ?.addEventListener("click", () => {
+          alert("Coming soon! Please order via WhatsApp for now.");
+        });
+
+      attachEvents();
+      updateFavoriteIcons();
+      updateCartUI();
+    </script>
+  </body>
+</html>
